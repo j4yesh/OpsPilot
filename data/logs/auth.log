@@ -1,0 +1,9 @@
+{"ts":"2026-12-28T10:00:01Z","level":"INFO","service":"auth","msg":"login succeeded","user":"sam.okafor@example.com","client_ip":"198.51.100.14"}
+{"ts":"2026-12-28T10:02:00Z","level":"INFO","service":"auth","msg":"scheduled signing key rotation started","old_kid":"key-2026-11","new_kid":"key-2026-12"}
+{"ts":"2026-12-28T10:02:04Z","level":"WARN","service":"auth","msg":"JWKS cache refresh failed, serving stale key set","cached_kid":"key-2026-11","cache_age_s":86460}
+{"ts":"2026-12-28T10:03:17Z","level":"ERROR","service":"auth","msg":"JWT validation failed: token expired","exp_delta_s":-312,"user":"priya.nair@example.com","client_ip":"203.0.113.52"}
+{"ts":"2026-12-28T10:03:18Z","level":"ERROR","service":"auth","msg":"token refresh rejected: unknown signing key id","kid":"key-2026-12","token":"eyJhbGciOiJSUzI1NiIsImtpZCI6ImRlbW8ifQ.eyJzdWIiOiJkZW1vLXVzZXIifQ.ZGVtby1zaWduYXR1cmU"}
+{"ts":"2026-12-28T10:03:40Z","level":"ERROR","service":"auth","msg":"JWT validation failed: token expired","exp_delta_s":-335,"user":"tom.berg@example.com","client_ip":"2001:db8::8a2e:370:7334"}
+{"ts":"2026-12-28T10:04:02Z","level":"WARN","service":"auth","msg":"401 rate above threshold","rate_401":0.61,"threshold":0.05}
+{"ts":"2026-12-28T10:04:30Z","level":"ERROR","service":"auth","msg":"token refresh rejected: unknown signing key id","kid":"key-2026-12","refresh_token":"demo-refresh-91bc77e0aa42"}
+{"ts":"2026-12-28T10:05:00Z","level":"INFO","service":"auth","msg":"dependency check","db":"ok","redis":"ok","ntp_offset_ms":4}

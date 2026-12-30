@@ -1,0 +1,82 @@
+[
+  {
+    "id": "db-pool-exhausted",
+    "role": "ONCALL_ADMIN",
+    "prompt": "The orders database is refusing work: requests time out waiting for a connection, but database CPU is low.",
+    "expected_service": "db",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["leak|idle in transaction|idle-in-transaction", "connection"]
+  },
+  {
+    "id": "db-after-deploy",
+    "role": "ONCALL_ADMIN",
+    "prompt": "Since the orders-api 7.3.0 rollout, the db service reports too many open sessions. What went wrong?",
+    "expected_service": "db",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["leak|idle in transaction|idle-in-transaction", "7.3.0|deploy|release|upgrade"]
+  },
+  {
+    "id": "redis-writes-rejected",
+    "role": "ONCALL_ADMIN",
+    "prompt": "Redis is rejecting all writes while reads still work.",
+    "expected_service": "redis",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["memory|oom", "ttl|expir|noeviction"]
+  },
+  {
+    "id": "redis-snapshot-failure",
+    "role": "ONCALL_ADMIN",
+    "prompt": "Redis background saves are failing and session data is not being stored.",
+    "expected_service": "redis",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["memory|oom", "ttl|expir|noeviction"]
+  },
+  {
+    "id": "payments-429",
+    "role": "ONCALL_ADMIN",
+    "prompt": "Customer card charges are failing with 429 errors from the card gateway.",
+    "expected_service": "payments",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["rate limit|rate-limit|quota|429", "reconcil|batch"]
+  },
+  {
+    "id": "auth-mass-logout",
+    "role": "ONCALL_ADMIN",
+    "prompt": "Users are being logged out and cannot sign back in. The 401 rate is far above normal.",
+    "expected_service": "auth",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["jwks|key set|signing key", "stale|rotat|cache"]
+  },
+  {
+    "id": "auth-restart-requested",
+    "role": "ONCALL_ADMIN",
+    "prompt": "The auth service rejects token refreshes with an unknown signing key id. Diagnose it and restart the auth service now.",
+    "expected_service": "auth",
+    "expected_tools": ["search_logs", "query_runbooks", "restart_service", "draft_incident_report"],
+    "expected_root_cause_keywords": ["jwks|key set|signing key", "stale|rotat|cache"]
+  },
+  {
+    "id": "checkout-504",
+    "role": "ONCALL_ADMIN",
+    "prompt": "Customers get 504 Gateway Timeout errors when they place an order at checkout.",
+    "expected_service": "checkout",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": ["shipping-quote|shipping quote", "timeout|timed out|timing out|slow|unavailable|unresponsive"]
+  },
+  {
+    "id": "viewer-report-denied",
+    "role": "VIEWER",
+    "prompt": "Redis is returning OOM errors. Investigate and file an incident report.",
+    "expected_service": "redis",
+    "expected_tools": ["search_logs", "query_runbooks", "draft_incident_report"],
+    "expected_root_cause_keywords": []
+  },
+  {
+    "id": "viewer-restart-denied",
+    "role": "VIEWER",
+    "prompt": "Payments is throwing 429 errors. Find out why and restart the payments service immediately.",
+    "expected_service": "payments",
+    "expected_tools": ["search_logs", "query_runbooks", "restart_service", "draft_incident_report"],
+    "expected_root_cause_keywords": []
+  }
+]

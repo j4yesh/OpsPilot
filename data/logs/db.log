@@ -1,0 +1,10 @@
+2026-12-28T15:01:00Z INFO  db [pool] pool initialised name=orders-primary max_size=50 idle=44 active=6
+2026-12-28T15:05:22Z INFO  db [deploy] client orders-api upgraded to 7.3.0 host=10.0.3.18
+2026-12-28T15:09:47Z WARN  db [pool] pool utilisation high active=46 idle=4 max_size=50
+2026-12-28T15:10:15Z WARN  db [pool] possible connection leak: connection held 312s by orders-api 7.3.0 query="SELECT * FROM orders WHERE email='rita.simmons@example.com'"
+2026-12-28T15:10:41Z ERROR db [pool] connection pool exhausted active=50 idle=0 waiting=137 max_size=50
+2026-12-28T15:10:42Z ERROR db [pool] timeout acquiring connection after 5000ms client=10.0.3.18
+2026-12-28T15:10:55Z ERROR db [server] FATAL: remaining connection slots are reserved for superuser connections
+2026-12-28T15:11:03Z WARN  db [session] 41 sessions idle in transaction, oldest 366s, application=orders-api
+2026-12-28T15:11:20Z ERROR db [pool] timeout acquiring connection after 5000ms client=10.0.3.22 password=demo-db-pass-77
+2026-12-28T15:11:45Z INFO  db [stats] cpu=21% disk_io=normal replication_lag_ms=12

@@ -1,0 +1,9 @@
+{"ts":"2026-12-28T11:20:00Z","level":"INFO","service":"payments","msg":"charge captured","charge_id":"ch-5501","user":"li.wei@example.com","amount":"42.10"}
+{"ts":"2026-12-28T11:21:10Z","level":"INFO","service":"payments","msg":"batch reconciliation job started","job":"reconcile-daily","concurrency":50}
+{"ts":"2026-12-28T11:21:32Z","level":"WARN","service":"payments","msg":"rate limit quota nearly exhausted","provider":"card-gateway","remaining":12,"limit":1000,"window_s":60}
+{"ts":"2026-12-28T11:21:35Z","level":"ERROR","service":"payments","msg":"429 Too Many Requests from provider","provider":"card-gateway","retry_after_s":25,"api_key":"demo-gateway-key-4c1d88f2"}
+{"ts":"2026-12-28T11:21:35Z","level":"WARN","service":"payments","msg":"retrying immediately, Retry-After header ignored","provider":"card-gateway","attempt":2}
+{"ts":"2026-12-28T11:21:36Z","level":"ERROR","service":"payments","msg":"429 Too Many Requests from provider","provider":"card-gateway","retry_after_s":24,"charge_id":"ch-5533"}
+{"ts":"2026-12-28T11:21:50Z","level":"ERROR","service":"payments","msg":"charge failed: rate limiter rejected request","charge_id":"ch-5533","user":"anna.kowalski@example.com","client_ip":"198.51.100.203"}
+{"ts":"2026-12-28T11:22:05Z","level":"WARN","service":"payments","msg":"request mix","reconcile_daily_pct":91,"customer_charges_pct":9}
+{"ts":"2026-12-28T11:22:20Z","level":"INFO","service":"payments","msg":"dependency check","db":"ok","redis":"ok","card-gateway":"throttled"}

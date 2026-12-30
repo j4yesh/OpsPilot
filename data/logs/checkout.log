@@ -1,0 +1,11 @@
+{"ts":"2026-12-28T09:10:02Z","level":"INFO","service":"checkout","msg":"service healthy","version":"4.18.2"}
+{"ts":"2026-12-28T09:12:11Z","level":"INFO","service":"checkout","msg":"order created","order_id":"ord-88120","user":"maria.lopez@example.com","client_ip":"203.0.113.24"}
+{"ts":"2026-12-28T09:13:40Z","level":"WARN","service":"checkout","msg":"slow upstream response","upstream":"shipping-quote","latency_ms":2875,"timeout_ms":3000}
+{"ts":"2026-12-28T09:14:02Z","level":"ERROR","service":"checkout","msg":"upstream request timed out","upstream":"shipping-quote","latency_ms":3000,"timeout_ms":3000,"order_id":"ord-88127"}
+{"ts":"2026-12-28T09:14:03Z","level":"WARN","service":"checkout","msg":"retrying upstream request","upstream":"shipping-quote","attempt":2,"max_attempts":5,"backoff_ms":0}
+{"ts":"2026-12-28T09:14:06Z","level":"ERROR","service":"checkout","msg":"upstream request timed out","upstream":"shipping-quote","latency_ms":3000,"timeout_ms":3000,"order_id":"ord-88127"}
+{"ts":"2026-12-28T09:14:09Z","level":"ERROR","service":"checkout","msg":"504 Gateway Timeout returned to client","path":"/api/checkout","user":"j.chen@example.com","client_ip":"198.51.100.77"}
+{"ts":"2026-12-28T09:14:31Z","level":"WARN","service":"checkout","msg":"worker threads saturated waiting on upstream","upstream":"shipping-quote","busy":198,"max":200}
+{"ts":"2026-12-28T09:14:45Z","level":"ERROR","service":"checkout","msg":"504 Gateway Timeout returned to client","path":"/api/checkout","authorization":"Bearer demo-checkout-session-7f3a91c2","client_ip":"203.0.113.91"}
+{"ts":"2026-12-28T09:15:00Z","level":"ERROR","service":"checkout","msg":"circuit breaker disabled by config, continuing to call failing upstream","upstream":"shipping-quote","error_rate":0.83}
+{"ts":"2026-12-28T09:15:20Z","level":"INFO","service":"checkout","msg":"dependency check","payments":"ok","redis":"ok","db":"ok","shipping-quote":"timeout"}

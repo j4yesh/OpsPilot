@@ -1,0 +1,10 @@
+2026-12-28T13:40:00Z INFO  redis [main] Ready to accept connections on 10.0.4.12:6379
+2026-12-28T13:44:18Z INFO  redis [clients] Accepted connection from 10.0.2.31:50122 name=session-writer
+2026-12-28T13:47:02Z WARN  redis [memory] used_memory=3.71gb maxmemory=4.00gb fragmentation_ratio=1.08
+2026-12-28T13:47:30Z WARN  redis [memory] maxmemory-policy=noeviction, no keys will be evicted
+2026-12-28T13:48:11Z ERROR redis [commands] OOM command not allowed when used memory > 'maxmemory' cmd=SET client=10.0.2.31:50122
+2026-12-28T13:48:12Z ERROR redis [commands] OOM command not allowed when used memory > 'maxmemory' cmd=HSET key=session:dana.fox@example.com
+2026-12-28T13:48:20Z WARN  redis [keyspace] db0 keys=9120443 expires=1204 prefix=session:* keys written without TTL
+2026-12-28T13:48:41Z ERROR redis [persistence] Background save failed: fork: Cannot allocate memory
+2026-12-28T13:49:05Z ERROR redis [clients] write rejected for redis://session-writer:demo-pass-19@10.0.4.12:6379/0 reason=OOM
+2026-12-28T13:49:30Z INFO  redis [stats] evicted_keys=0 rejected_writes=18231 connected_clients=212
